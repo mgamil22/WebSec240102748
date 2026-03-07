@@ -11,25 +11,40 @@
 
 <body>
 
-<div class="container mt-4">
+<div class="container mt-5">
 
-<h2>{{$j}} Multiplication Table</h2>
+<h2>Multiplication Table</h2>
 
-<table class="table">
+<form method="GET" action="/multable">
 
-@foreach(range(1,10) as $i)
+<input type="number" name="number" class="form-control w-25 mb-3" placeholder="Enter number">
+
+<button class="btn btn-primary">Show Table</button>
+
+</form>
+
+<h3>Table of {{ $number }}</h3>
+
+<table class="table table-bordered w-25">
+
+@for ($i = 1; $i <= 10; $i++)
 
 <tr>
-<td>{{$i}} × {{$j}}</td>
-<td>= {{$i * $j}}</td>
+<td>{{ $number }}</td>
+<td>x</td>
+<td>{{ $i }}</td>
+<td>=</td>
+<td>{{ $number * $i }}</td>
 </tr>
 
-@endforeach
+@endfor
 
 </table>
+
+<a href="/evenodd" class="btn btn-warning">Even/Odd</a>
+<a href="/prime" class="btn btn-success">Prime Checker</a>
 
 </div>
 
 </body>
-
 </html>

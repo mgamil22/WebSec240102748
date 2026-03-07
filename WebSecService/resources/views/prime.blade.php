@@ -1,25 +1,9 @@
-<?php
-
-function isPrime($number)
-{
-    if ($number <= 1) return false;
-
-    for ($i = 2; $i < $number; $i++) {
-        if ($number % $i == 0)
-            return false;
-    }
-
-    return true;
-}
-
-?>
-
 <!DOCTYPE html>
 <html>
 
 <head>
 
-<title>Prime Numbers</title>
+<title>Prime Checker</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -27,26 +11,28 @@ function isPrime($number)
 
 <body>
 
-<div class="container mt-4">
+<div class="container mt-5">
 
-<h2>Prime Numbers</h2>
+<h2>Prime Number Checker</h2>
 
-@foreach(range(1,100) as $i)
+<form method="GET" action="/prime">
 
-@if(isPrime($i))
+<input type="number" name="number" class="form-control w-25 mb-3" placeholder="Enter number">
 
-<span class="badge bg-primary">{{$i}}</span>
+<button class="btn btn-primary">Check</button>
 
-@else
+</form>
 
-<span class="badge bg-secondary">{{$i}}</span>
+@if($result != "")
+
+<h3>{{ $number }} is {{ $result }}</h3>
 
 @endif
 
-@endforeach
+<a href="/multable" class="btn btn-secondary">Multiplication</a>
+<a href="/evenodd" class="btn btn-warning">Even/Odd</a>
 
 </div>
 
 </body>
-
 </html>
